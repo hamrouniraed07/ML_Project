@@ -1,129 +1,124 @@
-# 🧬 Estimation de l'Âge Biologique à Partir de Données Dermatologiques
+# Biological Age Estimation from Dermatological Data
 
-## 📋 Description du Projet
+## Project Description
+This project aims to develop a regression model capable of predicting a patient’s biological age based on dermatological data. The goal is to master data preparation, modeling, and evaluation techniques in a medical data science context.
 
-Ce projet vise à développer un modèle de régression capable de prédire l'âge biologique d'un patient à partir de données dermatologiques. L'objectif est de maîtriser les techniques de préparation, de modélisation et d'évaluation des données médicales.
+## Objectives
+- Develop a regression model to predict biological age
+- Master data preprocessing and modeling techniques (Data Science)
+- Analyze the impact of dermatological features on age prediction
+- Compare different regression algorithms
 
-## 🎯 Objectifs
+## Dataset
+The dataset contains dermatological data including:
+- Binary variables representing dermatological symptoms
+- Patient age (target variable)
+- Dermatological disease class
 
-- Développer un modèle de régression pour prédire l'âge biologique
-- Maîtriser les techniques de préparation et de modélisation des données (Data Science)
-- Analyser l'impact des caractéristiques dermatologiques sur la prédiction de l'âge
-- Comparer différents algorithmes de régression
+## Data Preparation
 
-## 📊 Dataset
+### 1. Data Cleaning
+- Remove missing values
+- Eliminate duplicates
+- Perform descriptive data analysis
 
-Le dataset utilisé contient des données dermatologiques incluant :
-- Variables binaires représentant des symptômes dermatologiques
-- Âge des patients (variable cible)
-- Classe de maladie dermatologique
+### 2. Exploratory Data Analysis (EDA)
+- Age distribution
+- Visualization of relationships between features and classes
+- Correlation matrix
+- VIF (Variance Inflation Factor) analysis to detect multicollinearity
 
-## 🔧 Préparation des Données
+### 3. Feature Selection
+- Removal of features weakly correlated with age:
+  erythema, scaling, exocytosis, hyperkeratosis, spongiosis, etc.
+- Removal of features with high VIF (multicollinearity):
+  band-like_infiltrate, polygonal_papules, saw-tooth_appearance_of_retes, focal_hypergranulosis
 
-### 1. Nettoyage
-- Suppression des valeurs manquantes
-- Élimination des doublons
-- Analyse descriptive des données
+### 4. Normalization
+- Apply StandardScaler to normalize variables
 
-### 2. Analyse Exploratoire
-- Distribution de l'âge
-- Visualisation des relations entre variables et classes
-- Matrices de corrélation
-- Analyse VIF (Variance Inflation Factor) pour détecter la multicolinéarité
+## Models Tested
 
-### 3. Sélection de Features
-- Suppression des features faiblement corrélées avec l'âge :
-  - `erythema`, `scaling`, `exocytosis`, `hyperkeratosis`, `spongiosis`, etc.
-- Suppression des features avec VIF élevé (multicolinéarité) :
-  - `band-like_infiltrate`, `polygonal_papules`, `saw-tooth_appearance_of_retes`, `focal_hypergranulosis`
+### 1. Linear Regression
+- MAE: 11.10 years
+- RMSE: 13.35 years
+- R²: 0.074 (7.4%)
 
-### 4. Normalisation
-- Application de `StandardScaler` pour normaliser les variables
-
-## 🤖 Modèles Testés
-
-### 1. Régression Linéaire
-- **MAE** : 11.10 ans
-- **RMSE** : 13.35 ans
-- **R²** : 0.074 (7.4%)
-
-### 2. Régression Polynomiale (degré 2)
-- Utilisation de `PolynomialFeatures` pour capturer les relations non-linéaires
+### 2. Polynomial Regression (degree 2)
+- Used PolynomialFeatures to capture non-linear relationships
 
 ### 3. Random Forest
-- **MAE** : 11.64 ans
-- **RMSE** : 13.47 ans
-- **R²** : 0.058 (5.8%)
-- Analyse de l'importance des features
+- MAE: 11.64 years
+- RMSE: 13.47 years
+- R²: 0.058 (5.8%)
+- Feature importance analysis
 
 ### 4. Lasso Regression
-- **R²** : 0.054 (5.4%)
-- Sélection automatique de variables par régularisation L1
+- R²: 0.054 (5.4%)
+- Automatic feature selection using L1 regularization
 
 ### 5. Ridge Regression
-- **R²** : 0.085 (8.5%)
-- Régularisation L2 pour réduire l'overfitting
+- R²: 0.085 (8.5%)
+- L2 regularization to reduce overfitting
 
 ### 6. Support Vector Regression (SVR)
-- **MAE** : ~11 ans
-- **R²** : 0.087 (8.7%)
-- Optimisation des hyperparamètres par GridSearchCV
-- Noyaux testés : RBF et linéaire
+- MAE: ~11 years
+- R²: 0.087 (8.7%)
+- Hyperparameter optimization using GridSearchCV
+- Kernels tested: RBF and linear
 
-### 7. Réseau de Neurones (Keras)
-- Architecture : 128 → 64 → 1
-- Activation : ReLU
-- Optimiseur : Adam
-- **MAE** : 11-12 ans
-- **R²** : ~0
+### 7. Neural Network (Keras)
+- Architecture: 128 → 64 → 1
+- Activation: ReLU
+- Optimizer: Adam
+- MAE: 11–12 years
+- R²: ~0
 
-## 📈 Visualisations
+## Visualizations
+- Age distribution
+- Feature histograms by class and age group
+- Boxplots for outlier analysis
+- Pairplots for feature relationships
+- Correlation matrix (heatmap)
+- Predicted vs Actual Age plots for each model
+- Feature importance plots (Random Forest)
 
-- Distribution de l'âge
-- Histogrammes des features par classe et par groupe d'âge
-- Boxplots pour analyser les valeurs atypiques
-- Pairplots pour les relations croisées
-- Matrice de corrélation (heatmap)
-- Graphiques "Predicted vs Actual Age" pour chaque modèle
-- Importance des features (Random Forest)
+## Results and Conclusions
 
-## 💡 Résultats et Conclusions
+### Performance
+All tested models show similar and relatively low performance:
+- Average MAE: ~11–12 years
+- Best R²: 0.087 (8.7%) with SVR
 
-### Performances
-Tous les modèles testés montrent des performances similaires et relativement faibles :
-- **MAE moyenne** : ~11-12 ans
-- **R² maximum** : 0.087 (8.7%) avec SVR
+### Key Insight
+Dermatological features alone are not sufficient to accurately predict biological age.
 
-### Constat Principal
-**Les caractéristiques dermatologiques seules ne permettent pas de prédire efficacement l'âge biologique.**
+### Possible Reasons
+1. Dermatological symptoms are not strongly correlated with age
+2. Biological age depends on many external factors not included in the dataset
+3. Lack of relevant features (genetic, lifestyle, environmental factors)
+4. Dataset size or diversity may be limited
 
-### Raisons Possibles
-1. Les symptômes dermatologiques ne sont pas suffisamment corrélés à l'âge
-2. L'âge biologique dépend de nombreux autres facteurs non inclus dans le dataset
-3. Manque de features pertinentes (facteurs génétiques, mode de vie, etc.)
-4. Dataset potentiellement limité en taille ou en diversité
+### Future Improvements
+- Enrich the dataset with additional variables (genetic, environmental, lifestyle)
+- Collect more data to improve generalization
+- Explore more advanced ensemble techniques
+- Apply advanced feature engineering methods
 
-### Pistes d'Amélioration
-- Enrichir le dataset avec d'autres variables (génétiques, environnementales)
-- Collecter plus de données pour améliorer la généralisation
-- Explorer des techniques d'ensemble plus sophistiquées
-- Considérer des approches de feature engineering avancées
+## Technologies Used
+- Python 3.x
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- TensorFlow / Keras
+- Statsmodels
 
-## 🛠️ Technologies Utilisées
+## Installation
+# Clone the repository
+git clone https://github.com/your-username/age-biological-prediction.git
+cd age-biological-prediction
 
-- **Python 3.x**
-- **Pandas** : Manipulation des données
-- **NumPy** : Calculs numériques
-- **Matplotlib & Seaborn** : Visualisations
-- **Scikit-learn** : Modèles de machine learning
-- **TensorFlow/Keras** : Réseau de neurones
-- **Statsmodels** : Analyse VIF
-
-## 📦 Installation
-```bash
-# Cloner le repository
-git clone https://github.com/votre-username/age-biologique-prediction.git
-cd age-biologique-prediction
-
-# Installer les dépendances
+# Install dependencies
 pip install pandas numpy matplotlib seaborn scikit-learn tensorflow statsmodels
